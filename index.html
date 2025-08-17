@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Ayang ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 2.8em;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .btn {
+      margin: 20px;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      color: #d63384;
+      cursor: pointer;
+      box-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      display: none;
+      margin: 20px auto;
+      font-size: 1.2em;
+      background: rgba(255,255,255,0.25);
+      padding: 12px 18px;
+      border-radius: 15px;
+      width: fit-content;
+      color: #d63384;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.9);
+      line-height: 1.6em;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      margin-bottom: 60px;
+    }
+
+    .photo-box {
+      width: 280px;
+      height: 420px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .photo-box img.active {
+      opacity: 1;
+    }
+
+    .ornament {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.9;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hai Sayangku, Perempuan Hebatku ❤️🌹✨</h1>
+  <button class="btn" onclick="showMessage()">Klik untuk lihat pesan</button>
+  
+  <!-- Pesan dua baris -->
+  <div class="message" id="message">
+    Aku bersyukur punya kamu. Semoga kita selalu bersama selamanya 💕<br>
+    I Love You and I Miss U 😘❤️😊
+  </div>
+
+  <div class="gallery">
+    <div class="photo-box">
+      <img src="img/foto1.jpg" class="active">
+      <img src="img/foto2.jpg">
+    </div>
+    <div class="photo-box">
+      <img src="img/foto3.jpg" class="active">
+      <img src="img/foto4.jpg">
+    </div>
+    <div class="photo-box">
+      <img src="img/foto5.jpg" class="active">
+      <img src="img/foto6.jpg">
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music/love-song.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+      const music = document.getElementById("bgMusic");
+      music.play().catch(err => {
+        console.log("Autoplay dicegah, user perlu klik lagi: ", err);
+      });
+    }
+
+    const photoBoxes = document.querySelectorAll(".photo-box");
+    photoBoxes.forEach(box => {
+      let images = box.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+      }, 3000);
+    });
+
+    const ornaments = ["🌸","💖","⭐","🌹","✨","🕊️"];
+    function createOrnament() {
+      const ornament = document.createElement("div");
+      ornament.className = "ornament";
+      ornament.textContent = ornaments[Math.floor(Math.random() * ornaments.length)];
+      ornament.style.left = Math.random() * 100 + "vw";
+      ornament.style.fontSize = (20 + Math.random() * 20) + "px";
+      ornament.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(ornament);
+      setTimeout(() => { ornament.remove(); }, 10000);
+    }
+    setInterval(createOrnament, 600);
+  </script>
+</body>
+</html>
